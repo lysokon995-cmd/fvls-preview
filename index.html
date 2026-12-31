@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' blob:; font-src blob:; img-src blob: data:; script-src 'self' 'unsafe-inline' blob:; connect-src 'self' blob:; frame-src blob:; base-uri 'none'; form-action 'none'">
+<title>Просмотр макетов</title>
+<link rel="icon" href="data:,">
+<style id="entry-css">
+*{box-sizing:border-box}body{margin:0;color:#17354a;background:#f4faff;font:16px/1.45 system-ui,sans-serif}
+.entry{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:linear-gradient(155deg,#fff 28%,#d8f2ff)}
+.entry form{background:#fff;border:1px solid #d7e7f0;box-shadow:0 24px 80px #08436810;padding:clamp(24px,5vw,44px);border-radius:18px;width:min(100%,436px);position:relative}
+.entry h1{margin:0;font-size:clamp(25px,5vw,32px);letter-spacing:-.04em;line-height:1.15}
+.entry p{margin:12px 0 28px;color:#486477}.entry label{font-size:14px;font-weight:600}.entry input,.entry button{font:inherit;border-radius:8px}
+.entry .field{position:relative;margin:7px 0 18px}
+.entry input{width:100%;padding:14px 48px 14px 13px;color:#14354b;border:1px solid #9fbaca;letter-spacing:.03em}
+.entry button{cursor:pointer;background:#006b9f;color:white;border:0;min-height:48px}
+.entry button[type=submit]{width:100%;padding:13px;font-weight:600}
+.entry button:hover{background:#075478}.entry :focus-visible{outline:3px solid #199cd5;outline-offset:3px}
+.entry #show{position:absolute;background:transparent;right:0;top:0;bottom:0;color:#28607d;width:46px;padding:0;display:grid;place-items:center}
+.entry #info{font-size:14px;margin:14px 0 0}.entry #info:empty{display:none}.entry .error{color:#973420}
+@media(max-width:460px){.entry{padding:16px}.entry form{min-width:0}}
+</style>
+<body>
+<main class="entry">
+<form id="unlock">
+<h1>Просмотр макетов</h1>
+<p>Введите пароль, который вы получили вместе со ссылкой.</p>
+<label for="access">Пароль</label>
+<div class="field"><input id="access" type="password" required autocomplete="current-password" autocapitalize="none" spellcheck="false">
+<button type="button" id="show" aria-label="Показать пароль" aria-pressed="false">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.5"/><path id="slash" visibility="hidden" d="M3 3L21 21"/></svg></button></div>
+<button type="submit" id="submit">Открыть макеты</button>
+<p id="info" role="status" aria-live="polite"></p>
+</form>
+</main>
+<script src="viewer.js"></script>
+</body>
+</html>
